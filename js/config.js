@@ -5,5 +5,5 @@ window.APP_CONFIG = {
   /* Alamat rahasia panel dalam bentuk SHA-256, supaya tidak terbaca di kode sumber.
      Nilai bawaan = panel-masnavy  →  buka https://alamat-web-anda/#panel-masnavy
      Untuk menggantinya, pakai tombol "Ganti alamat panel" di menu Integrasi. */
-  PANEL_SHA: '0c6877b2d3cc739b367dbfe60546619c72fd9b0b4b4957b5f2ba82e5fd01c846'
+  PANEL_SHA: '6d29946eab4217846fa8703ae700dea0e97c390a2686f87f8b98852fa8073bf3'
 };
