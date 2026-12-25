@@ -10,8 +10,10 @@
       var ukur = function () {
         otomatis = !A.kurang && A.halus && innerWidth >= 900; f.classList.toggle('jalan', otomatis);
         if (!otomatis) { f.style.height = ''; p.style.transform = ''; kini = tuju = 0; return; }
-        jarak = Math.max(0, p.scrollWidth - innerWidth); f.style.height = innerHeight + jarak + 'px'; posisi(); kini = tuju; pasang();
+        tinggi(); jarak = Math.max(0, p.scrollWidth - innerWidth); f.style.height = innerHeight + jarak + 'px'; posisi(); kini = tuju; pasang();
       };
+      /* tinggi foto = sisa layar setelah menu, judul, keterangan, dan garis, supaya judulnya tidak pernah masuk ke bawah menu */
+      var tinggi = function () { var l = A.qs('.cr-film-lengket', f), g = A.qs('img', p), c = getComputedStyle(l), lain = 0; if (!g) return; A.qsa('li', p).forEach(function (x) { lain = Math.max(lain, x.offsetHeight - A.qs('button', x).offsetHeight); }); var pc = getComputedStyle(p); lain += parseFloat(pc.paddingTop) + parseFloat(pc.paddingBottom); [].forEach.call(l.children, function (x, i) { if (x !== p) lain += x.offsetHeight + parseFloat(getComputedStyle(x).marginTop); if (i) lain += parseFloat(c.rowGap) || 0; }); f.style.setProperty('--tg', Math.round(Math.max(220, Math.min(640, l.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - lain))) + 'px'); };
       var posisi = function () { var r = f.getBoundingClientRect(), s = r.height - innerHeight; tuju = s > 0 ? Math.min(1, Math.max(0, -r.top / s)) : 0; };
       var pasang = function () { p.style.transform = 'translate3d(' + (-kini * jarak).toFixed(1) + 'px,0,0)'; if (bar) bar.style.transform = 'scaleX(' + kini.toFixed(4) + ')'; };
       var langkah = function () { antre = 0; kini += (tuju - kini) * .16; if (Math.abs(tuju - kini) < .0004) kini = tuju; pasang(); if (kini !== tuju) antre = requestAnimationFrame(langkah); };
