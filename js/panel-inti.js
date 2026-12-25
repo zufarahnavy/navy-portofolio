@@ -35,7 +35,8 @@
     modal: function (o) {
       var t = D.createElement('div'); t.className = 'tirai'; t.innerHTML = '<div class="modal' + (o.lebar ? ' lebar' : '') + '" role="dialog" aria-modal="true" aria-label="' + E(o.judul) + '"><div class="modal-atas"><h2>' + (o.ikon ? '<span class="modal-ik ' + (o.warna || '') + '">' + ik(o.ikon) + '</span>' : '') + E(o.judul) + '</h2><button type="button" class="btn-ik" data-tutup aria-label="Tutup">' + ik('x') + '</button></div><div class="modal-isi">' + o.isi + '</div>' + (o.kaki === false ? '' : '<div class="modal-kaki">' + (o.kaki || '<button type="button" class="btn" data-tutup>Tutup</button>') + '</div>') + '</div>';
       D.body.appendChild(t); var fokus = D.activeElement, api = { el: t, tutup: function (v) { if (api.x) return; api.x = 1; t.classList.remove('buka'); tumpuk = tumpuk.filter(function (a) { return a !== api; }); if (!tumpuk.length) D.body.classList.remove('kunci'); setTimeout(function () { t.remove(); }, 240); if (o.saatTutup) o.saatTutup(v); if (fokus && fokus.isConnected) fokus.focus({ preventScroll: true }); } };
-      var lahir = Date.now(); t.addEventListener('mousedown', function (e) { if (e.target === t && !o.kukuh && Date.now() - lahir > 400) api.tutup(); });   // klik dobel tidak langsung menutup t.addEventListener('click', function (e) { if (e.target.closest('[data-tutup]')) api.tutup(); });
+      var lahir = Date.now(); t.addEventListener('mousedown', function (e) { if (e.target === t && !o.kukuh && Date.now() - lahir > 400) api.tutup(); });   /* klik dobel tidak langsung menutup */
+      t.addEventListener('click', function (e) { if (e.target.closest('[data-tutup]')) api.tutup(); });
       t.addEventListener('keydown', function (e) { if (e.key !== 'Tab') return; var f = qsa('a[href],button:not([disabled]),input,select,textarea', t).filter(function (x) { return x.offsetParent; }), a = f[0], z = f[f.length - 1]; if (e.shiftKey && D.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && D.activeElement === z) { e.preventDefault(); a.focus(); } });
       tumpuk.push(api); D.body.classList.add('kunci'); requestAnimationFrame(function () { void t.offsetWidth; t.classList.add('buka'); }); var f = qs('[autofocus]', t) || qs('.modal-kaki .btn:last-child', t) || qs('[data-tutup]', t); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 40); return api;
     },
@@ -124,6 +125,7 @@
   function bar() {
     var p = qs('#pil'); if (!p || !S.data) return; var n = P.adaDraf(), t = S.tulis ? '<span class="pil info"><i class="putar"></i>Menyimpan</span>' : n ? '<span class="pil awas"><i></i>Draf belum disimpan</span>' : P.belumTerbit() ? '<span class="pil ungu"><i></i>Ada perubahan belum terbit</span>' : S.simpanOk && Date.now() - S.simpanOk < 4000 ? '<span class="pil ok"><i></i>Tersimpan</span>' : '<span class="pil ok"><i></i>Web sudah terbaru</span>'; if (p.innerHTML !== t) p.innerHTML = t;
     qsa('.bilah-simpan').forEach(function (b) { var ada = b.cek ? b.cek() : false; qsa('[data-simpan],[data-batal]', b).forEach(function (x) { x.disabled = !ada; }); });
+    var hk = kini && P.hal[kini.id]; if (hk && hk.saatBar) hk.saatBar();
   } P.bar = bar;
   function badge() { var n = S.data ? S.data.inbox.filter(function (m) { return m.status === 'Baru'; }).length : 0; ['#badge-inbox', '#badge-inbox2'].forEach(function (s) { var b = qs(s); if (b) { b.hidden = !n; b.textContent = n > 99 ? '99+' : n; } }); } P.badge = badge;
 

@@ -3,7 +3,7 @@
   'use strict';
   var IKON = G.MNIkon || (typeof require === 'function' ? require('./ikon.js') : {});
   var LOGO = ['html5', 'css3', 'javascript', 'typescript', 'react', 'nextjs', 'tailwindcss', 'nodejs', 'express', 'php', 'laravel', 'python', 'googleappsscript', 'postgresql', 'mysql', 'firebase', 'git', 'github', 'docker', 'supabase', 'threejs', 'vuejs', 'vite', 'figma', 'flutter', 'googlesheets'];
-  var AWAL = "var h=location.hash.slice(1).split('/')[0];document.documentElement.className='js'+(h&&!/^(home|about|journey|skills|projects|contact|isi)$/.test(h)?' cek':'')", AWAL_SHA = 'LveihV3N4AOcM/YjR3IKs+HtO9Bqpw8dPSC9LZQUHcQ=', VERSI = '3.1.1';
+  var AWAL = "var h=location.hash.slice(1).split('/')[0];document.documentElement.className='js'+(h&&!/^(home|about|journey|skills|projects|contact|isi)$/.test(h)?' cek':'')", AWAL_SHA = 'LveihV3N4AOcM/YjR3IKs+HtO9Bqpw8dPSC9LZQUHcQ=', VERSI = '3.1.2';
   var KAT = { 'Web & App': 'web', 'Canva Design': 'canva', 'Halal & UMKM': 'halal' };
   var LAYANAN = [['Web/App Development', 'Pembuatan web atau aplikasi', 'Web or app development'], ['Canva Design', 'Desain Canva', 'Canva design'], ['Pendampingan Halal UMKM', 'Pendampingan halal UMKM', 'Halal guidance for small businesses'], ['Lainnya', 'Lainnya', 'Something else']];
   var S = {
