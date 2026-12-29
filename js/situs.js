@@ -235,6 +235,21 @@
     mati.push(function () { hidup = false; clearTimeout(jam); o.disconnect(); });
   }
 
+  /* ===== Layanan: baris yang ditunjuk menentukan layar aplikasinya. Di HP layarnya menempel di bawah menu dan barisnya mengikuti guliran. ===== */
+  function layanan() {
+    var w = qs('.ly:not(.polos)'); if (!w) return; var li = qsa('.ly-daftar li', w), g = qsa('.ly-bingkai img', w), kt = qsa('.ly-ket p', w), ly = qs('.ly-layar', w), kini = 0, no = 0, jam = 0, antre = false, sempit = W.matchMedia('(max-width:899px) and (min-height:521px)');
+    var pilih = function (i) {
+      if (i === no || !li[i]) return; li[no].classList.remove('on'); li[i].classList.add('on'); no = i; var n = li[i].dataset.layar; if (n == null || +n === kini) return; n = +n;
+      g.forEach(function (x, k) { x.classList.toggle('lalu', k === kini); x.classList.remove('on', 'geser'); }); g[n].classList.remove('lalu'); g[n].style.setProperty('--dari', n < kini ? '-101%' : '101%'); if (!kurang) { void g[n].offsetWidth; g[n].classList.add('geser'); } g[n].classList.add('on');
+      kt.forEach(function (x, k) { x.classList.toggle('on', k === n); }); kini = n;
+    };
+    var ikut = function () { antre = false; if (!sempit.matches) return; var b = ly.getBoundingClientRect().bottom, garis = b + Math.min(150, (innerHeight - b) * .4), i = 0; li.forEach(function (x, k) { if (x.getBoundingClientRect().top <= garis) i = k; }); pilih(i); }, gulir = function () { if (!antre) { antre = true; requestAnimationFrame(ikut); } };
+    li.forEach(function (x, i) { x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch' || sempit.matches) return; clearTimeout(jam); jam = setTimeout(function () { pilih(i); }, 60); }); x.addEventListener('focusin', function () { if (!sempit.matches) pilih(i); }); x.addEventListener('click', function () { if (!sempit.matches) pilih(i); }); });
+    w.addEventListener('pointerleave', function () { clearTimeout(jam); });
+    var o = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; o.disconnect(); g.forEach(function (x) { x.loading = 'eager'; }); }, { rootMargin: '600px 0px' }); o.observe(w);
+    ikut(); W.addEventListener('scroll', gulir, { passive: true }); W.addEventListener('resize', gulir); mati.push(function () { clearTimeout(jam); o.disconnect(); W.removeEventListener('scroll', gulir); W.removeEventListener('resize', gulir); });
+  }
+
   /* ===== Perjalanan: satu nilai guliran (kini) menentukan bingkai animasi 3D, teks, dan rel sekaligus =====
      Tiap ikon punya selembar 30 bingkai (6 x 5) dan satu gambar akhir yang tajam di assets/img/gerak/. */
   var LEMBAR = {}, BK = 30;
@@ -319,7 +334,7 @@
     }, function () { bingkai = null; }); mati.push(function () { hidup = false; });
   }
   var ringan = false, ALAT = W.MNAlat = { usai: usai, qs: qs, qsa: qsa, mati: mati, kurang: kurang, halus: halus, kunci: kunci, bhs: bhs, ik: ik };
-  function siapkan() { [ketik, lapis, navigasi, saring, form, perjalanan, garisGulir, munculkan, waApung, W.MNCerita].concat(ringan ? [karakter] : []).forEach(function (f) { try { if (f) f(ALAT); } catch (e) { console.error(e); } }); halKini = location.href.split('#')[0]; var l = qs('[data-bahasa]'); if (l) ['pointerenter', 'touchstart', 'focus'].forEach(function (v) { l.addEventListener(v, function () { ambilHal(l.href).catch(function () { }); }, { passive: true, once: true }); }); }
+  function siapkan() { [ketik, layanan, lapis, navigasi, saring, form, perjalanan, garisGulir, munculkan, waApung, W.MNCerita].concat(ringan ? [karakter] : []).forEach(function (f) { try { if (f) f(ALAT); } catch (e) { console.error(e); } }); halKini = location.href.split('#')[0]; var l = qs('[data-bahasa]'); if (l) ['pointerenter', 'touchstart', 'focus'].forEach(function (v) { l.addEventListener(v, function () { ambilHal(l.href).catch(function () { }); }, { passive: true, once: true }); }); }
   function ga() { var id = D.body.dataset.ga; if (!id || simpan.ambil('admin')) return; W.dataLayer = W.dataLayer || []; W.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', id); var s = D.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); D.head.appendChild(s); }
 
   qsa('link[rel~=icon],link[rel=apple-touch-icon]').forEach(function (l) { l.href = l.href; });   // jadi alamat mutlak: tetap benar setelah ganti bahasa
